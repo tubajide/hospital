@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminOperationsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ClinicalCareController;
 use App\Http\Controllers\DoctorController;
+use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\PatientController;
 use App\Models\Announcement;
 use App\Models\DoctorProfile;
@@ -42,6 +43,8 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/password/change', [PasswordController::class, 'edit'])->name('password.change');
+    Route::put('/password/change', [PasswordController::class, 'update'])->name('password.change.update');
     Route::post('/notifications/read-all', [ClinicalCareController::class, 'markNotificationsRead'])->name('notifications.read');
 
     Route::get('/print/prescription/{prescription}', [ClinicalCareController::class, 'printPrescription'])->name('print.prescription');

@@ -15,6 +15,9 @@ class HospitalPortalTest extends TestCase
     {
         parent::setUp();
         $this->seed();
+
+        // Portal tests below exercise dashboards, not the first-login password change.
+        User::query()->update(['must_change_password' => false]);
     }
 
     public function test_login_and_register_pages_render_hospital_name(): void

@@ -57,6 +57,10 @@ class AuthController extends Controller
                 ->withErrors(['email' => "This account is not registered for the {$expected} Portal. Please switch tabs above."]);
         }
 
+        if ($user->must_change_password) {
+            return redirect()->route('password.change');
+        }
+
         return redirect()->intended(route($user->dashboardRoute()));
     }
 
@@ -88,6 +92,7 @@ class AuthController extends Controller
                 'phone' => $data['phone'],
                 'role' => 'patient',
                 'password' => Hash::make($data['password']),
+                'must_change_password' => false,
                 'email_verified_at' => now(),
             ]);
 
