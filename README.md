@@ -2,6 +2,10 @@
 
 A web-based hospital management system built for **Maryam Abacha Women & Children Hospital, Sokoto**, as a school project. It brings appointments, medical records, prescriptions, laboratory orders, ward beds, pharmacy stock and billing into one application, with a separate portal for administrators, doctors and patients.
 
+## Live preview
+
+See the application running at **[https://bank.fidgidglobalventures.online/](https://bank.fidgidglobalventures.online/)**.
+
 ## Features
 
 ### Public website
